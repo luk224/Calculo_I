@@ -22,6 +22,11 @@ Tipos de bloque en `bloques`:
   {"t":"cont","abre":"<div …>","cierra":"</div>","hijos":[…]}   contenedor con bloques dentro (p. ej. div.pract)
 Los HTML de `temas/` están generados: no se editan a mano.
 """
+import importlib.util as _iu, pathlib as _pl
+_sp = _iu.spec_from_file_location('icono', _pl.Path(__file__).with_name('icono.py'))
+_m = _iu.module_from_spec(_sp); _sp.loader.exec_module(_m)
+_ICONO = _m.LINK
+
 import json
 import pathlib
 import re
@@ -338,7 +343,7 @@ class Generador:
     def pagina(self):
         t = self.t
         estilo = self.leer('estilo.css') if (self.dir / 'estilo.css').exists() else None
-        cab = ['<!DOCTYPE html>', AVISO.format(dir=self.dirname), f'<html{t["html_attrs"]}>', '<head>', '<meta charset="utf-8">']
+        cab = ['<!DOCTYPE html>', AVISO.format(dir=self.dirname), f'<html{t["html_attrs"]}>', '<head>', '<meta charset="utf-8">' + _ICONO]
         for l in t['head']:
             if l == '{{titulo}}':
                 l = f'<title>{t["titulo_pagina"]}</title>'

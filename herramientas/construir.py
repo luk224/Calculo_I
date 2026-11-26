@@ -22,6 +22,7 @@ def main():
     for d in sorted((RAIZ / 'contenido').glob('tema_*')):
         clave = json.loads((d / 'tema.json').read_text(encoding='utf8'))['clave']
         correr(H / 'tema_datos.py', 'generar', clave)
+    correr(H / 'icono.py')
     if '--probar' in sys.argv:
         correr(RAIZ / 'pruebas' / 'ejecutar.py', '--rapido')
 
