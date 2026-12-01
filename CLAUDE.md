@@ -136,6 +136,8 @@ Un tema migrado vive en `contenido/tema_X_Y/` y **se edita ahí, nunca en `temas
 - **Pruebas** (`python3 pruebas/ejecutar.py --rapido`, unos segundos): integridad de `contenido/` (referencias, huérfanos, exámenes requeridos presentes y de tipo examen, el nº de ejercicios por tipo no baja, página no retocada a mano), estructura de **todas** las páginas (etiquetas balanceadas, ids únicos, enlaces `#`, JSON de `data-g`, `\lim` con subíndice, `$` pares, regla 8 bis sin erratas) y **resultados numéricos recalculados con sympy** en `pruebas/numerico/tX_Y.py` (modelo: `t2_3.py`; al migrar o escribir un tema, añadir su fichero). **Antes de dar un cambio por bueno: `construir.py` + `pruebas/ejecutar.py --rapido`.**
 - `capturar_interactivos.py` también actualiza los fragmentos de `contenido/`; después, `construir.py`. Las fases F1-F6 del `PLANNING.md` se aplican ya sobre `contenido/` (para temas migrados).
 
+**Buscador global** (en `index.html`: botón «🔍 Buscar», tecla `/` o Ctrl+K): `assets/busqueda.js` + índice `assets/busqueda_indice.js` generado por `herramientas/construir_busqueda.py` (temas, apartados, cajas, ejercicios y prácticas de todos los temas; lo regenera `construir.py`; funciona desde `file://`). Regenerarlo tras tocar un tema.
+
 ## 5. Comandos útiles
 - Buscar en un libro: `Grep pattern=… path=fuentes_txt/ingenieros.txt` (usar `-C` para contexto).
 - Leer una página de U: `python -c "print(open('fuentes_txt/ingenieros.txt',encoding='utf8').read().split('\f')[PDF-1])"` (PDF = impresa − 2; p. impresa 12 = PDF 10).
