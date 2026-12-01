@@ -77,7 +77,7 @@
 
   function pinta() {
     var q = inp.value.trim();
-    if (!q) { lista.innerHTML = '<li class="bq-v">Escribe un concepto, una fórmula o un ejercicio: «supremo», «L'Hôpital», «regla de Barrow», «plano tangente»…</li>'; res = []; return; }
+    if (!q) { lista.innerHTML = '<li class="bq-v">Escribe un concepto, una fórmula o un ejercicio: «supremo», «regla de L\'Hôpital», «regla de Barrow», «plano tangente»…</li>'; res = []; return; }
     res = buscar(q); sel = 0;
     if (!res.length) { lista.innerHTML = '<li class="bq-v">Sin resultados para «' + esc(q) + '».</li>'; return; }
     var toks = norm(q).split(/\s+/).filter(Boolean);
