@@ -143,6 +143,16 @@
       cuenta();
     }
     if (pilot) { iniciaFuentes(); iniciaVistas(); }
+    /* destinos del buscador (herramientas/construir_busqueda.py): id «bq-sN» a los h2/h3 y «bq-cN» a las cajas sin id, por orden */
+    if (main) {
+      [].forEach.call(main.querySelectorAll('h2,h3'), function (x, i) { if (!x.id) x.id = 'bq-s' + i; });
+      [].forEach.call(main.querySelectorAll('.box'), function (x, i) { if (!x.id) x.id = 'bq-c' + i; });
+    }
+    function destaca(t) {
+      [].forEach.call(d.querySelectorAll('.bq-hit'), function (x) { x.classList.remove('bq-hit'); });
+      void t.offsetWidth; t.classList.add('bq-hit');
+      setTimeout(function () { t.classList.remove('bq-hit'); }, 3500);
+    }
     function abre() {
       var h = location.hash; if (h.length < 2) return;
       var t = d.getElementById(decodeURIComponent(h.slice(1)));
@@ -155,6 +165,13 @@
       for (var p = t.parentElement; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true;
       if (t.tagName === 'DETAILS') { t.open = true; t.scrollIntoView(); }
       else if (t.tagName === 'ARTICLE' && t.classList.contains('ejer')) { var sl = t.querySelector(':scope > details.sol'); if (sl) sl.open = true; t.scrollIntoView(); }
+      /* tras abrir desplegables y reajustar fórmulas/tablas el diseño se mueve: recolocar y marcar el destino */
+      /* sin animación (el scroll suave se corta cuando el diseño aún cambia) y se repite mientras el usuario no mueva la página */
+      var movido = false, parar = function () { movido = true; };
+      ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, parar, { once: true, passive: true }); });
+      var lleva = function (marca) { if (movido) return; t.scrollIntoView({ block: 'start', behavior: 'instant' }); if (marca) destaca(t); };
+      lleva(true); setTimeout(lleva, 150); setTimeout(lleva, 700);
+      if (d.readyState !== 'complete') window.addEventListener('load', function () { setTimeout(lleva, 100); });
     }
     abre(); window.addEventListener('hashchange', abre);
     window.addEventListener('beforeprint', function () { d.querySelectorAll('details.pr, details.pista, details.respuesta, details.ver, details.sol, details.ampl').forEach(function (x) { x.open = true; }); });

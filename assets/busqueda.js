@@ -65,14 +65,22 @@
     return out.slice(0, 40).map(function (x) { return x[1]; });
   }
 
+  /* resalta cada palabra buscada sobre el texto original (la comparación ignora tildes, mayúsculas y letras griegas) */
   function marca(txt, toks) {
-    var h = esc(txt);
-    toks.forEach(function (k) {
-      if (k.length < 2) return;
-      var re = new RegExp('(' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'i');
-      h = norm(h) === h.toLowerCase() ? h.replace(re, '<mark>$1</mark>') : h;
+    var nt = '', map = [], i, c, k;
+    for (i = 0; i < txt.length; i++) { c = norm(txt.charAt(i)); for (k = 0; k < c.length; k++) { nt += c.charAt(k); map.push(i); } }
+    var on = new Array(txt.length + 1).join('0').split('');
+    toks.forEach(function (t) {
+      if (t.length < 2) return;
+      for (var p = nt.indexOf(t); p >= 0; p = nt.indexOf(t, p + t.length)) for (var j = p; j < p + t.length; j++) on[map[j]] = '1';
     });
-    return h;
+    var out = '', abierta = false;
+    for (i = 0; i < txt.length; i++) {
+      if (on[i] === '1' && !abierta) { out += '<mark>'; abierta = true; }
+      if (on[i] !== '1' && abierta) { out += '</mark>'; abierta = false; }
+      out += esc(txt.charAt(i));
+    }
+    return out + (abierta ? '</mark>' : '');
   }
 
   function pinta() {

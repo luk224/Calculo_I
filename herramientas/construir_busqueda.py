@@ -58,6 +58,9 @@ def indexar(ruta):
     desc = re.search(r'<header class="hero">.*?<p>(.*?)</p>', main, re.S)
     ents = [['tema', '', url, titulo, limpiar_latex(texto_plano(desc.group(1)))[:200] if desc else '', '']]
     heads = list(re.finditer(r'<h([23])(?: id="([^"]+)")?[^>]*>(.*?)</h\1>', main, re.S))
+    # destinos: assets/estudio.js da id «bq-sN» a los h2/h3 sin id y «bq-cN» a las cajas (.box) sin id, en orden de documento
+    n_head = {m.start(): i for i, m in enumerate(re.finditer(r'<h[23]\b', main))}
+    n_box = {m.start(): i for i, m in enumerate(re.finditer(r'<\w+\b[^>]*\sclass="(?:[^"]*\s)?box(?:\s[^"]*)?"', main))}
     ancla = ''
     for i, m in enumerate(heads):
         if m.group(1) == '2' and m.group(2):
@@ -66,7 +69,8 @@ def indexar(ruta):
         fin = heads[i + 1].start() if i + 1 < len(heads) else len(main)
         cuerpo = limpiar_latex(texto_plano(main[m.end():fin]))[:200]
         if t:
-            ents.append(['sec', '', url + ('#' + ancla if ancla else ''), t, cuerpo, ''])
+            hid = re.search(r'\sid="([^"]+)"', main[m.start():main.index('>', m.start())])
+            ents.append(['sec', '', url + '#' + (hid.group(1) if hid else 'bq-s%d' % n_head[m.start()]), t, cuerpo, ''])
     pos_heads = [(m.start(), m.group(2)) for m in heads if m.group(1) == '2' and m.group(2)]
 
     def ancla_en(pos):
@@ -76,8 +80,8 @@ def indexar(ruta):
                 a = i
         return a
     for m in re.finditer(r'<div class="box (\w+)"[^>]*><span class="h">(.*?)</span>(.*?)</div>', main, re.S):
-        a = ancla_en(m.start())
-        ents.append(['caja', m.group(1), url + ('#' + a if a else ''), limpiar_latex(texto_plano(m.group(2))),
+        mi = re.search(r'\sid="([^"]+)"', main[m.start():main.index('>', m.start())])
+        ents.append(['caja', m.group(1), url + '#' + (mi.group(1) if mi else 'bq-c%d' % n_box[m.start()]), limpiar_latex(texto_plano(m.group(2))),
                      limpiar_latex(texto_plano(m.group(3)))[:200], ' '.join(formulas_de(m.group(3)))[:160]])
     # ejercicios: article.ejer (cabecera + enunciado), details.sol y details.pr
     for m in re.finditer(r'<article class="ejer" id="([^"]+)"[^>]*>(.*?)</article>', main, re.S):
