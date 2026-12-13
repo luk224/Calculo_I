@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231f8a5b%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2240%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('tema');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cálculo · PEC test resuelta</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/resumen.css">
+<link rel="stylesheet" href="../assets/grafica.css">
+<style>
+ol.opts{list-style:none;counter-reset:o;padding-left:0;font-family:var(--sans);font-size:.96rem}
+ol.opts>li{counter-increment:o;position:relative;padding:4px 10px 4px 2.2em;margin:.3em 0;border:1px solid var(--bd);border-radius:8px;background:var(--card)}
+ol.opts>li::before{content:counter(o,lower-alpha) ")";position:absolute;left:.7em;font-weight:700;color:var(--mut)}
+table.resp{border-collapse:collapse;font:15px var(--sans);margin:1em 0}
+table.resp th,table.resp td{border:1px solid var(--bd);padding:4px 12px;text-align:center}
+table.resp th{background:var(--card)}
+.ok{color:var(--ex-b);font-weight:700}.no{color:var(--warn-b);font-weight:700}
+.veredicto{font-family:var(--sans);font-size:.95rem}
+.veredicto li{margin:.5em 0}
+figure.svgfig{margin:1em 0;text-align:center}
+figure.svgfig figcaption{font:14px/1.5 var(--sans);color:var(--mut);margin-top:.3em;text-align:left}
+</style>
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="../assets/resumen.js"></script>
+<script defer src="../assets/grafica.js"></script>
+</head>
+<body>
+<div class="topbar"><div class="in">
+  <a href="../index.html">← Índice de temas</a>
+  <span><button id="btn-sol" type="button">Mostrar soluciones</button> <button id="btn-tema" type="button">Claro / oscuro</button></span>
+</div></div>
+
+<div class="layout">
+<nav class="side-toc" aria-label="Índice del tema"><b>En esta página</b></nav>
+<main>
+
+<header class="hero">
+  <div class="kick">PEC · test de 10 preguntas</div>
+  <h1>PEC resuelta como en un examen</h1>
+  <p>Cada pregunta se resuelve razonando todas las opciones: qué se escribiría a mano y, aparte, las explicaciones y gráficas para entender por qué.</p>
+  <div class="chips"><span>Módulos I-V</span><span>10 preguntas tipo test (4 opciones)</span><span>Cálculos verificados con sympy</span></div>
+  <div class="legend">
+    <span class="src" data-l="U" data-ref="Cálculo para Ingenieros (UNED) — libro oficial">U</span> oficial
+    <span class="src" data-l="P" data-ref="Explicación o ejemplo propio, sin página en los libros">P</span> propio
+    — pasa el ratón (o toca) por cada etiqueta para ver libro y página.
+  </div>
+</header>
+
+<h2 id="resumen"><span class="n">0</span>Respuestas de un vistazo</h2>
+<table class="resp"><tr><th>Pregunta</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
+<tr><th>Opción</th><td class="ok">a</td><td class="ok">b</td><td class="ok">d</td><td class="ok">c</td><td class="ok">a</td><td class="ok">b</td><td class="ok">d</td><td class="ok">b</td><td class="ok">d</td><td class="ok">c</td></tr></table>
+
+<div class="box tip"><span class="h">Cómo se razona un test «indique la opción correcta»</span>
+<p>Una opción <b>verdadera</b> se demuestra con un teorema; una opción <b>falsa</b> basta con refutarla con <b>un contraejemplo</b> concreto. Por eso en cada pregunta se busca el contraejemplo más sencillo posible (una función o sucesión de cuatro símbolos). Y recuerda: cuando una opción dice «ninguna de las otras es correcta», solo es la buena si has refutado <i>todas</i> las demás.</p></div>
+
+<!-- ============================================================ 1 -->
+<h2 id="p1"><span class="n">1</span>Series: comparación y convergencia absoluta</h2>
+<details class="sol"><summary>Pregunta 1 — $|a_n/b_n|\le1$ <span class="src" data-l="U" data-ref="U §1.3, Criterio de comparación p. 38; Def. 1.16 y Prop. 1.8 (convergencia absoluta), p. 40; Criterio de Leibniz, p. 41">U pp.38-41</span></summary>
+<p class="enun">Se consideran $\sum_{n=1}^\infty a_n$ y $\sum_{n=1}^\infty b_n$, con $b_n\neq0$ para todo $n$ y $\left|\frac{a_n}{b_n}\right|\le1$ para todo $n$. Indique cuál es correcta:<br>
+a) Si $\sum b_n$ converge absolutamente, entonces $\sum a_n$ converge.<br>
+b) Si $\sum a_n$ converge absolutamente, entonces $\sum b_n$ converge absolutamente.<br>
+c) Ninguna de las otras es correcta.<br>
+d) Si $\sum b_n$ converge, entonces $\sum a_n$ converge absolutamente.</p>
+<div class="plan"><span class="h">Antes de calcular</span><dl>
+<dt>Qué me piden</dt><dd>Decidir qué implicación entre el carácter de $\sum a_n$ y el de $\sum b_n$ es siempre cierta.</dd>
+<dt>Cómo lo pienso</dt><dd>La hipótesis dice que $a_n$ es «más pequeño o igual» que $b_n$ <i>en valor absoluto</i>. Una serie «más pequeña» no puede ser peor que la «más grande»: la implicación correcta irá de la grande a la pequeña, no al revés.</dd>
+<dt>Qué uso</dt><dd>Criterio de comparación para series de términos $\ge0$ (U p.38) y «absolutamente convergente ⇒ convergente» (U Prop. 1.8, p.40).</dd>
+<dt>Por dónde empiezo</dt><dd>Quitar el cociente: $|a_n|\le|b_n|$.</dd></dl></div>
+<h3>Lo que se escribe en el examen</h3>
+<ol class="steps">
+<li>De $\left|\frac{a_n}{b_n}\right|\le1$ y $b_n\ne0$ se obtiene $|a_n|\le|b_n|$ para todo $n$ (multiplicar por $|b_n|>0$).</li>
+<li><b>a) Verdadera.</b> Si $\sum|b_n|$ converge, por comparación ($0\le|a_n|\le|b_n|$) converge $\sum|a_n|$, es decir, $\sum a_n$ converge absolutamente y por tanto converge (Prop. 1.8).</li>
+<li><b>b) Falsa.</b> $a_n=\frac1{n^2}$, $b_n=\frac1n$: $\left|\frac{a_n}{b_n}\right|=\frac1n\le1$ y $\sum\frac1{n^2}$ converge absolutamente, pero $\sum\frac1n$ diverge.</li>
+<li><b>d) Falsa.</b> $b_n=\frac{(-1)^n}{n}$ y $a_n=\frac1n$: $\left|\frac{a_n}{b_n}\right|=1\le1$; $\sum b_n$ converge (Leibniz) pero $\sum a_n$ diverge.</li>
+<li><b>c) Falsa</b>, porque a) es correcta.</li></ol>
+<div class="box intu"><span class="h">Explicación extra</span>
+<p>Imagina que $|b_n|$ son los ladrillos de una torre de altura finita (la serie $\sum|b_n|$ converge). Si cada ladrillo de $|a_n|$ es más pequeño que el correspondiente de $|b_n|$, la torre de $|a_n|$ también tiene altura finita. Al revés no: una torre finita pequeña no dice nada sobre otra con ladrillos más grandes.</p>
+<p><b>Por qué la d) es trampa:</b> «converge» (como $\sum\frac{(-1)^n}{n}$, que se salva porque los signos se compensan) es más débil que «converge absolutamente». La comparación solo funciona con valores absolutos, y $\sum b_n$ convergente no garantiza $\sum|b_n|$ convergente.</p></div>
+<div class="recipe"><b>Receta:</b> en preguntas de comparación pasa todo a valores absolutos; la convergencia absoluta se «hereda» hacia el término más pequeño. Contraejemplos de cabecera: $\frac1{n^2}$ (converge), $\frac1n$ (diverge) y $\frac{(-1)^n}{n}$ (converge no absolutamente).</div>
+</details>
+
+<!-- ============================================================ 2 -->
+<h2 id="p2"><span class="n">2</span>Radio de convergencia de una serie de potencias</h2>
+<details class="sol"><summary>Pregunta 2 — $\lim_{n\to\infty}\left|\frac{a_n}{a_{n+1}}\right|=L$ <span class="src" data-l="U" data-ref="U §1.5, Criterio del cociente para el radio de convergencia, p. 70 (apartado de series de funciones: aquí solo se usa la fórmula del radio)">U p.70</span></summary>
+<p class="enun">Sea $\sum_{n=1}^\infty a_n(x-x_0)^n$ con $a_n\ne0$ y $\lim_{n\to\infty}\left|\frac{a_n}{a_{n+1}}\right|=L$, con $0<L<+\infty$. Indique la correcta:<br>
+a) El radio de convergencia es $\frac1L$. b) El radio de convergencia es $L$. c) El radio es infinito. d) Ninguna de las otras es correcta.</p>
+<div class="plan"><span class="h">Antes de calcular</span><dl>
+<dt>Qué me piden</dt><dd>El radio $R$: el número tal que la serie converge para $|x-x_0|<R$ y diverge para $|x-x_0|>R$.</dd>
+<dt>Cómo lo pienso</dt><dd>Una serie de potencias se parece a una geométrica $\sum r^n$ con $r\approx\frac{a_{n+1}}{a_n}(x-x_0)$. Converge si ese cociente en valor absoluto es menor que 1.</dd>
+<dt>Qué uso</dt><dd>Criterio del cociente (U p.70): si $S=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|\in(0,\infty)$, entonces $R=\frac1S$.</dd>
+<dt>Por dónde empiezo</dt><dd>Identificar $S$ con lo que me dan: es el <b>inverso</b> de $L$.</dd></dl></div>
+<h3>Lo que se escribe en el examen</h3>
+<ol class="steps">
+<li>Aplico el criterio del cociente a los términos $c_n=a_n(x-x_0)^n$: $\left|\frac{c_{n+1}}{c_n}\right|=\left|\frac{a_{n+1}}{a_n}\right||x-x_0|\xrightarrow[n\to\infty]{}\frac{|x-x_0|}{L}$, porque $\left|\frac{a_{n+1}}{a_n}\right|=1\Big/\left|\frac{a_n}{a_{n+1}}\right|\to\frac1L$.</li>
+<li>Converge cuando $\frac{|x-x_0|}{L}<1$, es decir, $|x-x_0|<L$; diverge cuando $|x-x_0|>L$. Luego $R=L$: <b>b) correcta</b>.</li>
+<li>a) y c) son falsas, y d) también por serlo b).</li></ol>
+<figure class="svgfig"><svg viewBox="0 0 420 110" role="img" aria-label="Recta real con x0 en el centro y el intervalo de convergencia (x0−L, x0+L)" style="width:100%;max-width:460px;font:13px var(--sans)">
+<line x1="10" y1="60" x2="410" y2="60" stroke="var(--mut)" stroke-width="1.2"/>
+<line x1="90" y1="60" x2="330" y2="60" stroke="var(--ex-b)" stroke-width="7" stroke-linecap="round"/>
+<g stroke="var(--fg)" stroke-width="1.5"><line x1="90" y1="50" x2="90" y2="70"/><line x1="210" y1="50" x2="210" y2="70"/><line x1="330" y1="50" x2="330" y2="70"/></g>
+<g fill="var(--fg)" text-anchor="middle"><text x="90" y="92">x₀ − L</text><text x="210" y="92">x₀</text><text x="330" y="92">x₀ + L</text></g>
+<text x="210" y="30" text-anchor="middle" fill="var(--ex-b)" font-weight="700">converge (|x − x₀| &lt; L)</text>
+<text x="40" y="40" text-anchor="middle" fill="var(--warn-b)">diverge</text><text x="380" y="40" text-anchor="middle" fill="var(--warn-b)">diverge</text>
+<path d="M90 24 H330" stroke="none"/>
+</svg><figcaption>La serie converge en el intervalo centrado en $x_0$ de radio $L$ (verde). Los extremos hay que estudiarlos aparte.</figcaption></figure>
+<div class="box ex"><span class="h">Comprobación con un ejemplo</span>
+<p>$a_n=\frac1{2^n}$: $\left|\frac{a_n}{a_{n+1}}\right|=2=L$. La serie es $\sum\left(\frac{x-x_0}{2}\right)^n$, geométrica de razón $\frac{x-x_0}2$, que converge si $|x-x_0|<2$. Radio $=2=L$ (y no $\frac1L=\frac12$).</p></div>
+<div class="warn box"><span class="h">Error típico</span><p>La fórmula del libro es $R=1/S$ con $S=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|$ (el cociente «siguiente entre anterior»). Aquí el enunciado ya da el cociente <i>al revés</i> ($a_n/a_{n+1}$), así que ese límite <b>es</b> el radio. Escribir $1/L$ es invertir cuando no toca.</p></div>
+<div class="recipe"><b>Receta:</b> si te dan $\lim_{n\to\infty}|a_n/a_{n+1}|$ el radio es ese límite; si te dan $\lim_{n\to\infty}|a_{n+1}/a_n|$, el radio es su inverso. Comprueba siempre con $a_n=1/2^n$ (radio 2).</div>
+</details>
+
+<!-- ============================================================ 3 -->
+<h2 id="p3"><span class="n">3</span>Asíntotas y límites con $f\to0$ en $-\infty$</h2>
+<details class="sol"><summary>Pregunta 3 — $\lim_{x\to-\infty}f(x)=0$ <span class="src" data-l="U" data-ref="U §1.4, asíntotas, pp. 48-50: Proposición 1.12 p. 49, Ejemplo 1.48 pp. 49-50">U pp.48-50</span></summary>
+<p class="enun">Sea $f:\mathbb R\to\mathbb R$ con $\lim_{x\to-\infty}f(x)=0$. Indique la correcta:<br>
+a) $f$ tiene una asíntota horizontal en $y=0$, luego carece de asíntotas oblicuas en $\mathbb R$.<br>
+b) $\lim_{x\to-\infty}\left(1+\frac1{f(x)+1}\right)^{2(f(x)+1)}=e^2$.<br>
+c) Se puede afirmar que $f$ no tiene asíntotas verticales.<br>
+d) Ninguna de las otras es correcta.</p>
+<div class="plan"><span class="h">Antes de calcular</span><dl>
+<dt>Qué me piden</dt><dd>Elegir la afirmación cierta entre tres de las cuales hay que sospechar: sobre asíntotas y sobre un límite de la forma «$1^\infty$».</dd>
+<dt>Cómo lo pienso</dt><dd>La hipótesis solo habla de lo que pasa <b>en $-\infty$</b>. Nada impide que $f$ se comporte como quiera en $+\infty$ o cerca de un punto finito. Y en el límite, $f(x)+1\to1$, así que la base tiende a un número y el exponente a otro: no hay indeterminación ni aparece el número $e$.</dd>
+<dt>Qué uso</dt><dd>Definición de asíntota horizontal, oblicua y vertical (U pp.48-50); álgebra de límites.</dd>
+<dt>Por dónde empiezo</dt><dd>Por b), que se resuelve calculando: sustituyo el límite de $f$.</dd></dl></div>
+<h3>Lo que se escribe en el examen</h3>
+<ol class="steps">
+<li><b>b)</b> Como $f(x)\to0$, $f(x)+1\to1$. La base tiende a $1+\frac11=2$ y el exponente a $2\cdot1=2$. El límite es $2^2=4\ne e^2$. <b>Falsa.</b> (No es indeterminado: $1^\infty$ aparecería solo si la base tendiera a $1$ y el exponente a $\infty$.)</li>
+<li><b>a)</b> Tomo $f(x)=\dfrac{x}{1+e^{-x}}$. Para $x\to-\infty$: $|f(x)|=\dfrac{|x|}{1+e^{-x}}\le|x|e^{x}\to0$. Para $x\to+\infty$: $f(x)-x=\dfrac{-x\,e^{-x}}{1+e^{-x}}\to0$, luego $y=x$ es asíntota oblicua. <b>Falsa.</b></li>
+<li><b>c)</b> Tomo $f(x)=\frac1x$ si $x\ne0$ y $f(0)=0$ (definida en todo $\mathbb R$). Es $\lim_{x\to-\infty}f=0$ pero $\lim_{x\to0^+}f=+\infty$: asíntota vertical en $x=0$. <b>Falsa.</b></li>
+<li>Como a), b), c) son falsas, <b>d) correcta</b>.</li></ol>
+<figure class="graf" data-g='{"c":[{"e":"x/(1+exp(-x))","n":"f(x) = x/(1+e^(−x))"},{"e":"x","n":"y = x (asíntota oblicua en +∞)","d":1}],"x":[-6,6],"y":[-2,6]}' data-alt="Curva que tiende a 0 en menos infinito y se pega a la recta y=x en más infinito"><figcaption>Contraejemplo de a): $f\to0$ en $-\infty$ (asíntota horizontal $y=0$) y a la vez $f\sim x$ en $+\infty$ (asíntota oblicua). Una función puede tener una asíntota distinta en cada extremo. Pasa el ratón para leer las coordenadas. <span class="src" data-l="P" data-ref="Gráfica propia: curva y asíntota calculadas con sympy">P</span></figcaption></figure>
+<figure class="graf" data-g='{"c":[{"e":"1/x","n":"f(x) = 1/x  (con f(0)=0)"}],"q":[[0,0,"f(0)=0"]],"x":[-4,4],"y":[-4,4]}' data-alt="Hipérbola 1/x con asíntota vertical en x=0 y tendiendo a 0 en menos infinito"><figcaption>Contraejemplo de c): $f\to0$ en $-\infty$, pero se dispara en $x=0$. Las asíntotas verticales no tienen nada que ver con lo que pasa en $-\infty$. <span class="src" data-l="P" data-ref="Gráfica propia">P</span></figcaption></figure>
+<div class="box warn"><span class="h">Errores típicos</span><p>• «Tiene asíntota horizontal ⇒ no tiene oblicua»: solo es cierto <i>en el mismo extremo</i> ($+\infty$ o $-\infty$); en extremos distintos pueden coexistir.</p>
+<p>• Ver $(1+\frac1u)^{u}$ y gritar $e$ sin comprobar que $u\to\infty$. Aquí $u=f+1\to1$.</p></div>
+<div class="recipe"><b>Receta:</b> límite con exponente: calcula primero a qué tiende la base y a qué el exponente. Solo es indeterminado si salen $1^\infty$, $0^0$ o $\infty^0$; en otro caso es simplemente «base$^{\text{exponente}}$».</div>
+</details>
+
+<!-- ============================================================ 4 -->
+<h2 id="p4"><span class="n">4</span>L'Hôpital: qué se puede concluir y qué no</h2>
+<details class="sol"><summary>Pregunta 4 — $\lim_{x\to0} f'/g'=L$ <span class="src" data-l="U" data-ref="U §2.3.2, Regla de L'Hôpital, p. 82">U p.82</span></summary>
+<p class="enun">$f,g:\mathbb R\to\mathbb R$ derivables dos veces, con $g(x),g'(x),g''(x)\ne0$ para todo $x\ne0$, y $\lim_{x\to0}\frac{f'(x)}{g'(x)}=L\in\mathbb R$. Indique la correcta:<br>
+a) Por L'Hôpital, $\lim_{x\to0}\frac{f(x)}{g(x)}=L$. b) Por L'Hôpital, $\lim_{x\to0}\frac{f''(x)}{g''(x)}=L$. c) Las otras no son correctas. d) La pendiente de la tangente a $h:=f/g$ en $x=0$ es $m=L$.</p>
+<div class="plan"><span class="h">Antes de calcular</span><dl>
+<dt>Qué me piden</dt><dd>Ver qué se deduce del dato «$f'/g'\to L$».</dd>
+<dt>Cómo lo pienso</dt><dd>L'Hôpital <b>no es una fórmula que valga siempre</b>: solo permite pasar de $\frac fg$ a $\frac{f'}{g'}$ cuando $\frac fg$ es indeterminado ($\frac00$ o $\frac\infty\infty$). El enunciado no dice que $f(0)=g(0)=0$.</dd>
+<dt>Qué uso</dt><dd>Hipótesis de la regla de L'Hôpital (U p.82): indeterminación $\frac00$ o $\frac\infty\infty$ y existencia del límite de $f'/g'$.</dd>
+<dt>Por dónde empiezo</dt><dd>Buscar un ejemplo que cumpla todo lo dicho y haga falsas a), b) y d).</dd></dl></div>
+<h3>Lo que se escribe en el examen</h3>
+<ol class="steps">
+<li>Tomo $f(x)=x$, $g(x)=e^{2x}$. Cumplen: son derivables, $g,g',g''=e^{2x},2e^{2x},4e^{2x}\ne0$. Además $\frac{f'}{g'}=\frac{1}{2e^{2x}}\to\frac12=L$.</li>
+<li><b>a)</b> $\frac{f(x)}{g(x)}=\frac{x}{e^{2x}}\to\frac01=0\neq\frac12$. Falsa (no hay indeterminación: $g(0)=1\ne0$).</li>
+<li><b>b)</b> $f''=0$, $g''=4e^{2x}$: $\frac{f''}{g''}\to0\ne\frac12$. Falsa.</li>
+<li><b>d)</b> $h(x)=xe^{-2x}$, $h'(x)=e^{-2x}(1-2x)$, $h'(0)=1\ne\frac12$. Falsa. (En general ni siquiera hay recta tangente en $x=0$ si $g(0)=0$: $h$ no estaría definida allí.)</li>
+<li>Por tanto <b>c) correcta</b>.</li></ol>
+<figure class="graf" data-g='{"c":[{"e":"x*exp(-2*x)","n":"h = f/g = x·e^(−2x)"},{"e":"x","n":"tangente real: pendiente 1","d":1},{"e":"x/2","n":"pendiente L = 1/2","d":1}],"q":[[0,0,"(0,0)"]],"x":[-0.5,1.5],"y":[-0.4,0.6]}' data-alt="Gráfica de x e^{-2x} con su tangente de pendiente 1 en el origen, distinta de la recta de pendiente 1/2"><figcaption>La tangente a $h$ en $0$ tiene pendiente $1$, no $L=\tfrac12$: el límite $L$ del cociente de derivadas <b>no</b> es la pendiente de $f/g$. <span class="src" data-l="P" data-ref="Gráfica propia, verificada con sympy: f=x, g=e^{2x}">P</span></figcaption></figure>
+<div class="box warn"><span class="h">Error típico</span><p>Aplicar L'Hôpital «a ciegas». Antes de derivar arriba y abajo hay que comprobar que $\lim_{x\to0}\frac fg$ es del tipo $\frac00$ o $\frac\infty\infty$. En este enunciado nadie dice que $f(0)=g(0)=0$.</p></div>
+<div class="recipe"><b>Receta:</b> para refutar una «aplicación de L'Hôpital» busca un caso donde el cociente original <b>no</b> sea indeterminado (como $\frac{x}{e^{2x}}$ en $0$): su límite se calcula sustituyendo y casi nunca coincide con $L$.</div>
+</details>
+
+<!-- ============================================================ 5 -->
+<h2 id="p5"><span class="n">5</span>Extremos relativos, derivada segunda e inflexión</h2>
+<details class="sol"><summary>Pregunta 5 — afirmaciones sobre extremos <span class="src" data-l="U" data-ref="U §3.4, extremos relativos y condiciones necesarias y suficientes, pp. 125-131 (Prop. 3.6 y 3.7, pp. 130-131)">U pp.125-131</span></summary>
+<p class="enun">Sea $f:\mathbb R\to\mathbb R$ definida en todo $\mathbb R$. Indique la correcta:<br>
+a) Las otras no son correctas. b) Si $f$ alcanza un extremo relativo en $x_0$, entonces $f'(x_0)=0$. c) Si $f$ es dos veces derivable y alcanza un mínimo relativo en $x_0$, entonces $f''(x_0)>0$. d) Si $f$ es dos veces derivable y $f''(x_0)=0$, entonces $x_0$ es un punto de inflexión.</p>
+<div class="plan"><span class="h">Antes de calcular</span><dl>
+<dt>Qué me piden</dt><dd>Detectar la única de tres «verdades a medias» que no hay que creer: las tres son <i>condiciones</i> mal enunciadas.</dd>
+<dt>Cómo lo pienso</dt><dd>Cada afirmación es un teorema al que le falta una hipótesis o con una desigualdad que debería ser no estricta. Un buen contraejemplo salta a la vista: $|x|$ y $x^4$.</dd>
+<dt>Qué uso</dt><dd>Condición necesaria de extremo (Fermat: hace falta derivabilidad), condición necesaria de segundo orden ($f''(x_0)\ge0$), definición de inflexión (cambio de concavidad).</dd>
+<dt>Por dónde empiezo</dt><dd>Dibujar $|x|$ y $x^4$ en $x_0=0$.</dd></dl></div>
+<h3>Lo que se escribe en el examen</h3>
+<ol class="steps">
+<li><b>b) Falsa.</b> $f(x)=|x|$ tiene un mínimo relativo (y absoluto) en $0$ pero no es derivable en $0$, luego no existe $f'(0)=0$. El teorema de Fermat necesita que $f$ sea derivable en $x_0$.</li>
+<li><b>c) Falsa.</b> $f(x)=x^4$ tiene un mínimo en $0$ y $f''(0)=12x^2\big|_{x=0}=0$, no $>0$. La condición necesaria es $f''(x_0)\ge0$ (la estricta es la <i>suficiente</i>, con $f'(x_0)=0$).</li>
+<li><b>d) Falsa.</b> Con $f=x^4$, $f''(0)=0$ pero $f''=12x^2\ge0$ no cambia de signo: $0$ es un mínimo, no una inflexión. (Inflexión exige que $f''$ <i>cambie de signo</i>, como $x^3$.)</li>
+<li>Como b), c), d) son falsas, <b>a) correcta</b>.</li></ol>
+<figure class="graf" data-g='{"c":[{"e":"abs(x)","n":"|x|"},{"e":"x^4","n":"x⁴"}],"q":[[0,0,"(0,0)"]],"x":[-1.5,1.5],"y":[-0.2,1.5]}' data-alt="Gráficas de |x| (pico en el origen) y x^4 (muy plana en el origen), ambas con mínimo en 0"><figcaption>Los dos contraejemplos. $|x|$: mínimo en el origen con un «pico» (no derivable). $x^4$: mínimo muy plano ($f'(0)=f''(0)=0$): no es inflexión porque la curva sigue siendo convexa a ambos lados. <span class="src" data-l="P" data-ref="Gráfica propia">P</span></figcaption></figure>
+<div class="recipe"><b>Receta:</b> «extremo ⇒ $f'=0$» solo si derivable; «mínimo ⇒ $f''\ge0$» (no $>0$); «$f''=0$ ⇒ inflexión» es falso, hace falta cambio de signo de $f''$. Cuando dudes, prueba con $|x|$, $x^3$ y $x^4$.</div>
+</details>
+
+<!-- ============================================================ 6 -->
+<h2 id="p6"><span class="n">6</span>Punto fijo y teorema de Bolzano</h2>
+<details class="sol"><summary>Pregunta 6 — $g([0,1])\subset[0,1]$, $|g'|\le\frac12|\operatorname{sen}x|$ <span class="src" data-l="U" data-ref="U Teorema de Bolzano, p. 52; §2.4.3 Puntos fijos de funciones, pp. 90-94">U pp.52, 90-94</span></summary>
+<p class="enun">$g:\mathbb R\to\mathbb R$ derivable con $g([0,1])\subset[0,1]$ y $|g'(x)|\le\frac12|\operatorname{sen}x|$. Indique la correcta:<br>
+a) $g(x)=0$ tiene al menos una solución en $[0,1]$. b) $g(x)-x=0$ tiene solución en $[0,1]$. c) Por el criterio del emparedado, $\lim_{x\to0}g'(x)=\frac12$. d) Ninguna de las otras es correcta.</p>
+<div class="plan"><span class="h">Antes de calcular</span><dl>
+<dt>Qué me piden</dt><dd>Decidir cuál de las tres ecuaciones/límites está garantizado por los datos.</dd>
+<dt>Cómo lo pienso</dt><dd>«$g$ lleva $[0,1]$ dentro de sí mismo» es la receta de un <b>punto fijo</b>: la gráfica de $g$ empieza por encima de la diagonal y acaba por debajo, así que la corta. La cota de $g'$ es un dato extra que no hace falta para existencia.</dd>
+<dt>Qué uso</dt><dd>Teorema de Bolzano (U p.52) aplicado a $\varphi(x)=g(x)-x$.</dd>
+<dt>Por dónde empiezo</dt><dd>Mirar los valores de $\varphi$ en los extremos $0$ y $1$.</dd></dl></div>
+<h3>Lo que se escribe en el examen</h3>
+<ol class="steps">
+<li><b>b)</b> Sea $\varphi(x)=g(x)-x$, continua en $[0,1]$ (porque $g$ es derivable). Como $g(0)\in[0,1]$: $\varphi(0)=g(0)\ge0$. Como $g(1)\in[0,1]$: $\varphi(1)=g(1)-1\le0$.</li>
+<li>Si $\varphi(0)=0$ o $\varphi(1)=0$ ya está; si no, $\varphi(0)>0>\varphi(1)$ y Bolzano da $c\in(0,1)$ con $\varphi(c)=0$, es decir, $g(c)=c$. <b>Verdadera.</b></li>
+<li><b>a) Falsa.</b> $g\equiv1$ cumple todo ($g'=0$) y no se anula.</li>
+<li><b>c) Falsa.</b> De $-\frac12|\operatorname{sen}x|\le g'(x)\le\frac12|\operatorname{sen}x|$ y $\operatorname{sen}x\to0$ el emparedado da $\lim_{x\to0}g'(x)=0$, no $\frac12$.</li>
+<li><b>d) Falsa</b>, porque b) es correcta.</li></ol>
+<figure class="graf" data-g='{"c":[{"e":"1-(1-cos(x))/2","n":"g(x) = 1 − (1−cos x)/2"},{"e":"x","n":"y = x","d":1},{"e":"1","n":"g ≡ 1 (sin ceros)","d":1}],"q":[[0.835429585,0.835429585,"punto fijo ≈ 0,8354"]],"x":[0,1],"y":[0,1.1]}' data-alt="Gráfica de g(x)=1-(1-cos x)/2 cruzando la diagonal y=x cerca de 0,835"><figcaption>Un ejemplo que cumple los datos: $g'(x)=-\frac12\operatorname{sen}x$ y $g([0,1])\subset[0.77,1]$. La gráfica de $g$ parte por encima de la diagonal ($g(0)=1>0$) y acaba por debajo ($g(1)\approx0.77<1$), así que la corta en el punto fijo $\approx0.8354$. En cambio, $g$ nunca baja a $0$ (la recta $g\equiv1$ tampoco). <span class="src" data-l="P" data-ref="Gráfica propia; punto fijo calculado con sympy (nsolve)">P</span></figcaption></figure>
+<div class="box tip"><span class="h">Truco de examen</span><p>«$g$ lleva un intervalo cerrado en sí mismo» ⇒ existe punto fijo (Bolzano con $g(x)-x$). La cota $|g'|\le\frac12$ añade además <b>unicidad</b> y que el método $x_{n+1}=g(x_n)$ converge (contracción), pero eso no se pregunta aquí.</p></div>
+<div class="recipe"><b>Receta:</b> para probar $g(c)=c$: define $\varphi=g-x$, evalúa en los extremos, observa $\varphi(a)\ge0\ge\varphi(b)$, aplica Bolzano.</div>
+</details>
+
+<!-- ============================================================ 7 -->
+<h2 id="p7"><span class="n">7</span>Taylor de orden 2 y extremos absolutos de $e^{x+y}$</h2>
+<details class="sol"><summary>Pregunta 7 — $f(x,y)=e^{x+y}$ en $D=[-1,1]^2$ <span class="src" data-l="P" data-ref="Desarrollo propio: polinomio de Taylor de orden 2 en dos variables y extremos de una función continua en un compacto">P</span></summary>
+<p class="enun">$f(x,y)=e^{x+y}$, $D=\{(x,y):-1\le x\le1,\,-1\le y\le1\}$. Indique la correcta:<br>
+a) $P_2=1+x+y+x^2+2xy+y^2$; mínimo absoluto $f(-1,-1)=e^{-2}$ y máximo absoluto $f(1,1)=e^2$.<br>
+b) Ninguna de las otras es correcta.<br>
+c) $P_2=1+x+y+\frac{x^2}2+\frac{y^2}2$; mínimo absoluto $f(0,0)=1$ y máximo $f(1,1)=e^2$.<br>
+d) $P_2=1+x+y+\frac{x^2}2+xy+\frac{y^2}2$; mínimo absoluto $f(-1,-1)=e^{-2}$ y máximo $f(1,1)=e^2$.</p>
+<div class="plan"><span class="h">Antes de calcular</span><dl>
+<dt>Qué me piden</dt><dd>Dos cosas: el polinomio de Taylor de grado 2 en $(0,0)$ y los extremos absolutos en el cuadrado.</dd>
+<dt>Cómo lo pienso</dt><dd>$e^{x+y}$ es creciente en $x$ y en $y$: crece moviéndose a la derecha o hacia arriba. El máximo estará en la esquina «más arriba y más a la derecha» y el mínimo en la contraria. Para Taylor, todas las derivadas de $e^{x+y}$ coinciden con ella misma.</dd>
+<dt>Qué uso</dt><dd>$P_2(x,y)=f+f_xx+f_yy+\frac12\left(f_{xx}x^2+2f_{xy}xy+f_{yy}y^2\right)$, evaluado en $(0,0)$.</dd>
+<dt>Por dónde empiezo</dt><dd>Calcular las derivadas parciales hasta orden 2.</dd></dl></div>
+<h3>Lo que se escribe en el examen</h3>
+<ol class="steps">
+<li>$f_x=f_y=e^{x+y}$ y $f_{xx}=f_{xy}=f_{yy}=e^{x+y}$. En $(0,0)$ todas valen $1$.</li>
+<li>$P_2(x,y)=1+x+y+\frac12\left(x^2+2xy+y^2\right)=1+x+y+\frac{x^2}2+xy+\frac{y^2}2$. Esto es la opción <b>d)</b>. (En a) falta el factor $\frac12$; en c) falta el término cruzado $xy$.)</li>
+<li>$f$ es continua y $D$ es cerrado y acotado: alcanza máximo y mínimo absolutos. Como $f_x=f_y=e^{x+y}>0$ en todo punto, no hay puntos críticos en el interior; el máximo y el mínimo están en el borde. Como $e^t$ es creciente en $t=x+y$ y $x+y\in[-2,2]$, el mínimo es $e^{-2}$ en $(-1,-1)$ y el máximo $e^{2}$ en $(1,1)$. Coincide con d). <b>d) correcta.</b></li></ol>
+<figure class="svgfig"><svg viewBox="0 0 330 280" role="img" aria-label="Cuadrado [−1,1]² con rectas x+y=c; f vale e^c en cada una" style="width:100%;max-width:400px;font:13px var(--sans)">
+<rect x="70" y="60" width="160" height="160" fill="color-mix(in srgb,var(--acc) 7%,transparent)" stroke="var(--fg)" stroke-width="1.6"/>
+<line x1="40" y1="140" x2="260" y2="140" stroke="var(--mut)" stroke-width="1.2"/><line x1="150" y1="30" x2="150" y2="250" stroke="var(--mut)" stroke-width="1.2"/>
+<line x1="70" y1="140" x2="150" y2="220" stroke="var(--acc)" stroke-width="1.6" stroke-dasharray="6 4"/><line x1="70" y1="60" x2="230" y2="220" stroke="var(--acc)" stroke-width="1.6" stroke-dasharray="6 4"/><line x1="150" y1="60" x2="230" y2="140" stroke="var(--acc)" stroke-width="1.6" stroke-dasharray="6 4"/>
+<circle cx="70" cy="220" r="5" fill="var(--warn-b)"/><circle cx="230" cy="60" r="5" fill="var(--ex-b)"/><circle cx="150" cy="140" r="4" fill="var(--fg)"/>
+<g fill="var(--fg)"><text x="78" y="238">(−1,−1): e⁻² (mínimo)</text><text x="132" y="52">(1,1): e² (máximo)</text><text x="156" y="156">(0,0): 1</text>
+<text x="236" y="134" font-size="12">x+y=1: e</text><text x="236" y="212" font-size="12" fill="var(--mut)">x+y=0: 1 (diagonal)</text><text x="12" y="134" font-size="12">x+y=−1</text><text x="262" y="256" fill="var(--mut)">x</text><text x="156" y="30" fill="var(--mut)">y</text></g>
+</svg><figcaption>Curvas de nivel de $f=e^{x+y}$: son las rectas $x+y=c$ (a lo largo de cada una, $f=e^c$). El valor crece al desplazarse hacia la esquina $(1,1)$ y decrece hacia $(-1,-1)$.</figcaption></figure>
+<div class="box ex"><span class="h">Comprobación rápida</span><p>Truco para Taylor de $e^{x+y}$: $e^{x+y}=e^{u}$ con $u=x+y$ y $e^u\approx1+u+\frac{u^2}2$. Sustituyendo $u=x+y$ sale justo $1+(x+y)+\frac{(x+y)^2}2$, la misma expresión.</p></div>
+<div class="recipe"><b>Receta:</b> Taylor de orden 2 en dos variables $=f+\nabla f\cdot(x,y)+\frac12(x,y)H(x,y)^T$. Extremos absolutos en un compacto: puntos críticos interiores + borde; si $f$ es monótona en cada variable, ve directamente a las esquinas.</div>
+</details>
+
+<!-- ============================================================ 8 -->
+<h2 id="p8"><span class="n">8</span>Límites en polares: por qué no bastan los rayos</h2>
+<details class="sol"><summary>Pregunta 8 — $f=g(x,y)/x$ y límite en polares <span class="src" data-l="U" data-ref="U §4.2.3 Límite de una función en un punto, pp. 158-165, y Continuidad, pp. 166-167">U pp.158-167</span></summary>
+<p class="enun">$f(x,y)=\begin{cases}\dfrac{g(x,y)}{x},&x\ne0\\[4pt]1,&x=0\end{cases}$ con $g:\mathbb R^2\to\mathbb R$ continua. En polares se sabe que $\lim_{\rho\to0}f(\rho\cos\theta,\rho\sin\theta)=1$ para todo $\theta\in[0,2\pi]$, $\theta\ne\frac\pi2,\frac{3\pi}2$. Indique la correcta:<br>
+a) $f$ es continua en todo punto $(0,y)$, $y\in\mathbb R$. b) Ninguna de las otras es correcta. c) $f$ es continua únicamente en $(0,0)$. d) Existe $\lim_{(x,y)\to(0,0)}f(x,y)$, pero tal vez $f$ no sea continua en $(0,0)$.</p>
+<div class="plan"><span class="h">Antes de calcular</span><dl>
+<dt>Qué me piden</dt><dd>Ver qué puede asegurarse de $f$ con un dato muy débil: el límite <i>sobre cada recta</i> que llega al origen.</dd>
+<dt>Cómo lo pienso</dt><dd>Acercarse por todas las rectas no es acercarse por todos los caminos: una curva (por ejemplo una parábola) puede esquivar todos los rayos y dar otro valor. El dato solo informa del origen, y solo por rayos; no dice nada de los puntos $(0,y_0)$ con $y_0\ne0$.</dd>
+<dt>Qué uso</dt><dd>Un límite en $\mathbb R^2$ existe solo si es el mismo por <b>todos</b> los caminos (U pp.158-165); continuidad $=$ límite $=$ valor de la función.</dd>
+<dt>Por dónde empiezo</dt><dd>Buscar un $g$ concreto (continuo) que cumpla la hipótesis y rompa a), c), d).</dd></dl></div>
+<h3>Lo que se escribe en el examen</h3>
+<ol class="steps">
+<li>Tomo $g(x,y)=x+y^2$ (continua). Entonces $f(x,y)=1+\dfrac{y^2}{x}$ si $x\ne0$ y $f(0,y)=1$.</li>
+<li><b>Cumple la hipótesis:</b> en polares $f=1+\dfrac{\rho\sin^2\theta}{\cos\theta}\xrightarrow[\rho\to0]{}1$ para todo $\theta\ne\frac\pi2,\frac{3\pi}2$.</li>
+<li><b>a) Falsa:</b> en $(0,1)$, para $x\to0^+$ con $y=1$: $f(x,1)=1+\frac1x\to+\infty\ne f(0,1)=1$. No es continua.</li>
+<li><b>d) Falsa:</b> por la parábola $x=y^2$: $f(y^2,y)=1+1=2\ne1$. Dos caminos, dos valores: <b>no existe</b> el límite en $(0,0)$.</li>
+<li><b>c) Falsa:</b> con $g(x,y)=x$ se tiene $f\equiv1$, que es continua en todo $\mathbb R^2$ (no «únicamente en el origen»), y la hipótesis también se cumple.</li>
+<li>Por tanto <b>b) correcta</b>.</li></ol>
+<figure class="svgfig"><svg viewBox="0 0 300 260" role="img" aria-label="Parábola x=y² que llega al origen por la derecha; f vale 2 sobre ella" style="width:100%;max-width:420px;font:13px var(--sans)">
+<line x1="10" y1="130" x2="290" y2="130" stroke="var(--mut)" stroke-width="1.2"/><line x1="100" y1="10" x2="100" y2="250" stroke="var(--mut)" stroke-width="1.2"/>
+<polyline points="208.9,229.0 190.0,220.0 172.9,211.0 157.6,202.0 144.1,193.0 132.4,184.0 122.5,175.0 114.4,166.0 108.1,157.0 103.6,148.0 100.9,139.0 100.0,130.0 100.9,121.0 103.6,112.0 108.1,103.0 114.4,94.0 122.5,85.0 132.4,76.0 144.1,67.0 157.6,58.0 172.9,49.0 190.0,40.0 208.9,31.0" fill="none" stroke="var(--warn-b)" stroke-width="2.2"/>
+<g stroke="var(--acc)" stroke-width="1.6"><line x1="100" y1="130" x2="260" y2="60" stroke-dasharray="6 4"/><line x1="100" y1="130" x2="260" y2="200" stroke-dasharray="6 4"/></g>
+<circle cx="100" cy="130" r="5" fill="var(--fg)"/>
+<g fill="var(--fg)"><text x="190" y="30" fill="var(--warn-b)">curva x = y²: f = 2</text><text x="200" y="118" fill="var(--acc)">rayos: f → 1</text><text x="106" y="148">(0,0)</text><text x="278" y="148" fill="var(--mut)">x</text><text x="106" y="20" fill="var(--mut)">y</text><text x="8" y="40" font-size="12">eje y: f = 1</text></g>
+</svg><figcaption>Con $g=x+y^2$: a lo largo de cualquier rayo (azul) $f\to1$, pero la parábola $x=y^2$ (roja) llega al origen sin ser un rayo y da $f=2$. Los rayos «no ven» la parábola.</figcaption></figure>
+<div class="box warn"><span class="h">Error típico</span><p>Concluir que el límite existe porque «da lo mismo en polares». En polares hay que ver que el límite no depende de $\theta$ <b>y</b> que $\rho\to0$ es <i>uniforme</i> en $\theta$ (por ejemplo acotando $|f-1|\le h(\rho)\to0$ con $h$ independiente de $\theta$). Si cada $\theta$ da 1 pero no uniformemente, falla.</p></div>
+<div class="recipe"><b>Receta:</b> para refutar «existe el límite» o «es continua»: da un camino curvo (parábola) que dé otro valor, o un punto donde el cociente $g/x$ explote. Para probar un límite: acotación uniforme o regla del emparedado.</div>
+</details>
+
+<!-- ============================================================ 9 -->
+<h2 id="p9"><span class="n">9</span>Parciales sin continuidad: $\dfrac{x^2y}{x^4+y^2}$</h2>
+<details class="sol"><summary>Pregunta 9 — derivadas parciales y continuidad en $(0,0)$ <span class="src" data-l="U" data-ref="U Ejemplo 4.24 (función a trozos con parciales en el origen sin continuidad), p. 172; límites por trayectorias §4.2.3 pp. 158-165">U pp.158-172</span></summary>
+<p class="enun">$f(x,y)=\dfrac{x^2y}{x^4+y^2}$ si $(x,y)\ne(0,0)$ y $f(0,0)=0$. Indique la correcta:<br>
+a) Tiene derivadas parciales en $(0,0)$, luego es continua en $(0,0)$. b) Es continua en $(0,0)$. c) Ninguna de las otras es correcta. d) No es continua en $(0,0)$.</p>
+<div class="plan"><span class="h">Antes de calcular</span><dl>
+<dt>Qué me piden</dt><dd>Saber si $f$ es continua en el origen y qué relación tiene eso con las parciales.</dd>
+<dt>Cómo lo pienso</dt><dd>Si fuera continua, el valor $0$ debería salir por todos los caminos. En el denominador, $x^4$ e $y^2$ son del mismo tamaño cuando $y\approx x^2$: ese camino curvo es el sospechoso.</dd>
+<dt>Qué uso</dt><dd>Límite por trayectorias distintas (U pp.158-165) y definición de derivada parcial como derivada de una función de una variable (sobre los ejes).</dd>
+<dt>Por dónde empiezo</dt><dd>Sustituir $y=kx^2$.</dd></dl></div>
+<h3>Lo que se escribe en el examen</h3>
+<ol class="steps">
+<li><b>Continuidad.</b> Por $y=kx^2$ ($x\to0$): $f(x,kx^2)=\dfrac{kx^4}{x^4(1+k^2)}=\dfrac{k}{1+k^2}$ (independiente de $x$). Con $k=1$: $f=\frac12\ne f(0,0)=0$. El límite en el origen no es $0$ (de hecho no existe): <b>$f$ no es continua en $(0,0)$</b>.</li>
+<li><b>Parciales.</b> $f(x,0)=0$ para todo $x$, luego $\frac{\partial f}{\partial x}(0,0)=0$; $f(0,y)=0$ para todo $y$, luego $\frac{\partial f}{\partial y}(0,0)=0$. Existen ambas.</li>
+<li>Así a) es falsa (hay parciales y no hay continuidad), b) es falsa, c) es falsa porque d) lo es. <b>d) correcta.</b></li></ol>
+<figure class="svgfig"><svg viewBox="0 0 300 290" role="img" aria-label="Parábolas y=kx² que pasan por el origen; f vale k/(1+k²) sobre cada una" style="width:100%;max-width:420px;font:13px var(--sans)">
+<line x1="10" y1="200" x2="290" y2="200" stroke="var(--mut)" stroke-width="1.2"/><line x1="150" y1="20" x2="150" y2="280" stroke="var(--mut)" stroke-width="1.2"/>
+<polyline points="54.0,123.2 60.0,132.5 66.0,141.2 72.0,149.3 78.0,156.8 84.0,163.7 90.0,170.0 96.0,175.7 102.0,180.8 108.0,185.3 114.0,189.2 120.0,192.5 126.0,195.2 132.0,197.3 138.0,198.8 144.0,199.7 150.0,200.0 156.0,199.7 162.0,198.8 168.0,197.3 174.0,195.2 180.0,192.5 186.0,189.2 192.0,185.3 198.0,180.8 204.0,175.7 210.0,170.0 216.0,163.7 222.0,156.8 228.0,149.3 234.0,141.2 240.0,132.5 246.0,123.2" fill="none" stroke="var(--warn-b)" stroke-width="2"/><text x="212" y="66" fill="var(--warn-b)" font-size="12">y = x²: f = ½</text><polyline points="54.0,161.6 60.0,166.2 66.0,170.6 72.0,174.7 78.0,178.4 84.0,181.8 90.0,185.0 96.0,187.8 102.0,190.4 108.0,192.7 114.0,194.6 120.0,196.2 126.0,197.6 132.0,198.7 138.0,199.4 144.0,199.8 150.0,200.0 156.0,199.8 162.0,199.4 168.0,198.7 174.0,197.6 180.0,196.2 186.0,194.6 192.0,192.7 198.0,190.4 204.0,187.8 210.0,185.0 216.0,181.8 222.0,178.4 228.0,174.7 234.0,170.6 240.0,166.2 246.0,161.6" fill="none" stroke="var(--acc)" stroke-width="2"/><text x="226" y="116" fill="var(--acc)" font-size="12">y = x²/2: f = 2/5</text><polyline points="54.0,276.8 60.0,267.5 66.0,258.8 72.0,250.7 78.0,243.2 84.0,236.3 90.0,230.0 96.0,224.3 102.0,219.2 108.0,214.7 114.0,210.8 120.0,207.5 126.0,204.8 132.0,202.7 138.0,201.2 144.0,200.3 150.0,200.0 156.0,200.3 162.0,201.2 168.0,202.7 174.0,204.8 180.0,207.5 186.0,210.8 192.0,214.7 198.0,219.2 204.0,224.3 210.0,230.0 216.0,236.3 222.0,243.2 228.0,250.7 234.0,258.8 240.0,267.5 246.0,276.8" fill="none" stroke="var(--S)" stroke-width="2"/><text x="212" y="270" fill="var(--S)" font-size="12">y = −x²: f = −½</text>
+<circle cx="150" cy="200" r="5" fill="var(--fg)"/><text x="156" y="216" fill="var(--fg)">(0,0)</text><text x="12" y="194" fill="var(--mut)" font-size="12">ejes: f = 0</text>
+</svg><figcaption>Sobre cada parábola $y=kx^2$ la función es constante, de valor $\frac{k}{1+k^2}$ (¡no depende de qué tan cerca estés del origen!). En los ejes vale $0$. Un límite exige el mismo valor por todos los caminos: aquí hay caminos con $\frac12$, $\frac25$, $-\frac12$, $0$…</figcaption></figure>
+<figure class="graf" data-g='{"c":[{"e":"x/(1+x^2)","n":"valor de f sobre y = kx²  (eje x = k)"}],"q":[[1,0.5,"k=1: ½"],[0,0,"k=0: ejes"]],"ex":"k","ey":"f","x":[-5,5],"y":[-0.7,0.7]}' data-alt="Gráfica de k/(1+k^2): el valor límite de f sobre cada parábola y=kx^2"><figcaption>El valor de $f$ sobre la parábola $y=kx^2$ en función de $k$: $\frac{k}{1+k^2}$, con máximo $\frac12$ (en $k=1$) y mínimo $-\frac12$. Solo $k=0$ (los ejes) da el valor $0$ de $f(0,0)$. <span class="src" data-l="P" data-ref="Gráfica propia: k/(1+k²) verificado con sympy">P</span></figcaption></figure>
+<div class="warn box"><span class="h">Error típico</span><p>«Derivable ⇒ continua» es cierto en una variable; <b>con parciales no</b>: las parciales solo miran los dos ejes. Para continuidad (y diferenciabilidad) hay que mirar todos los caminos; por eso se necesita que las parciales sean <i>continuas</i> para asegurar diferenciabilidad.</p></div>
+<div class="recipe"><b>Receta:</b> cociente con $x^2y$ y $x^4+y^2$ (un $y$ frente a $x^2$): prueba $y=kx^2$, el camino donde $x^4$ e $y^2$ son del mismo tamaño.</div>
+</details>
+
+<!-- ============================================================ 10 -->
+<h2 id="p10"><span class="n">10</span>Gradiente, plano tangente y función implícita</h2>
+<details class="sol"><summary>Pregunta 10 — $f(x,y)=2x\,g(x+2y)$ <span class="src" data-l="U" data-ref="U Teorema de la función implícita, p. 206; plano tangente: Definición 5.2 y espacio tangente, pp. 190-193">U pp.190-206</span></summary>
+<p class="enun">$f(x,y)=2x\,g(x+2y)$, con $g:\mathbb R\to\mathbb R$ de derivada continua, $g(4)=0$ y $g'(4)\ne0$. Indique la correcta:<br>
+a) $\nabla f(0,2)=(2g'(4),0)$. b) El plano tangente a la gráfica de $f$ en $(2,1)$ es $z=8g'(4)(x-2)+4g'(4)(y-1)$. c) La ecuación $f(x,y)=0$ define $y$ como función implícita de $x$, $y=h(x)$, en un entorno de $(2,1)$. d) Ninguna de las otras es correcta.</p>
+<div class="plan"><span class="h">Antes de calcular</span><dl>
+<dt>Qué me piden</dt><dd>Comprobar tres afirmaciones calculando las derivadas parciales de $f$ con la regla del producto y de la cadena.</dd>
+<dt>Cómo lo pienso</dt><dd>Los puntos $(0,2)$ y $(2,1)$ están escogidos para que $x+2y=4$: ahí aparece $g(4)=0$ y $g'(4)$. Eso simplifica mucho las derivadas.</dd>
+<dt>Qué uso</dt><dd>Regla del producto y de la cadena; plano tangente $z=f(a)+f_x(a)(x-a_1)+f_y(a)(y-a_2)$ (U pp.190-193); teorema de la función implícita (U p.206): si $F(a)=0$, $F\in C^1$ y $\frac{\partial F}{\partial y}(a)\ne0$, entonces $y=h(x)$ cerca de $a$.</dd>
+<dt>Por dónde empiezo</dt><dd>Calcular $f_x$ y $f_y$ en general.</dd></dl></div>
+<h3>Lo que se escribe en el examen</h3>
+<ol class="steps">
+<li>$f_x=2g(x+2y)+2x\,g'(x+2y)$ y $f_y=2x\cdot2\,g'(x+2y)=4x\,g'(x+2y)$.</li>
+<li><b>a)</b> En $(0,2)$: $x+2y=4$, $x=0$: $f_x=2g(4)+0=0$, $f_y=0$. Luego $\nabla f(0,2)=(0,0)\ne(2g'(4),0)$. <b>Falsa.</b></li>
+<li><b>b)</b> En $(2,1)$: $x+2y=4$. $f(2,1)=4g(4)=0$; $f_x(2,1)=2g(4)+4g'(4)=4g'(4)$; $f_y(2,1)=8g'(4)$. Plano: $z=4g'(4)(x-2)+8g'(4)(y-1)$: los coeficientes están <b>cambiados</b> respecto a b). <b>Falsa.</b></li>
+<li><b>c)</b> $f$ es $C^1$ (producto y composición de funciones $C^1$), $f(2,1)=0$ y $f_y(2,1)=8g'(4)\ne0$. Por el teorema de la función implícita, $y=h(x)$ cerca de $(2,1)$. <b>Verdadera.</b></li>
+<li><b>d)</b> Falsa por c).</li></ol>
+<figure class="graf" data-g='{"c":[{"e":"(4-x)/2","n":"rama de f=0 que pasa por (2,1)  (g(t)=t−4)"}],"q":[[2,1,"(2,1)"],[0,2,"(0,2): f_y=0"]],"x":[-1,5],"y":[-0.5,3.5]}' data-alt="Recta x+2y=4 pasando por (2,1) y por (0,2), donde se cruza con la recta x=0"><figcaption>Ejemplo concreto $g(t)=t-4$ (cumple $g(4)=0$, $g'(4)=1\neq0$): $f=2x(x+2y-4)$ y $f=0\iff x=0$ ó $x+2y=4$. Cerca de $(2,1)$ solo está la recta $y=\frac{4-x}2$: se despeja $y=h(x)$. En $(0,2)$ se cruzan las dos rectas (y $f_y=0$): ahí no hay función implícita. <span class="src" data-l="P" data-ref="Gráfica propia, derivadas verificadas con sympy">P</span></figcaption></figure>
+<div class="box intu"><span class="h">Idea del teorema de la función implícita</span><p>Si $f_y\ne0$, la curva de nivel $f=0$ es «inclinada» respecto a la vertical en ese punto y se puede recorrer como una gráfica $y=h(x)$. Si $f_y=0$ la tangente es vertical (o hay un cruce, como en $(0,2)$) y pueden fallar las dos cosas.</p></div>
+<div class="recipe"><b>Receta:</b> evalúa siempre primero $x+2y$ en el punto del enunciado (aquí $=4$); así $g(4)=0$ y $g'(4)$ sustituyen a la función desconocida. Para función implícita: $f(a)=0$, $f\in C^1$, derivada parcial respecto a la variable que despejas $\ne0$.</div>
+</details>
+
+<h2 id="chuleta"><span class="n">11</span>Chuleta de esta PEC</h2>
+<ul class="checklist">
+<li>$|a_n|\le|b_n|$ y $\sum|b_n|$ converge $\Rightarrow$ $\sum|a_n|$ converge ⇒ $\sum a_n$ converge (U pp.38-40). El recíproco y «$\sum b_n$ converge» no bastan.</li>
+<li>Radio de serie de potencias: $R=\lim_{n\to\infty}\left|\frac{a_n}{a_{n+1}}\right|$ (o $\frac1{\lim_{n\to\infty}|a_{n+1}/a_n|}$).</li>
+<li>Asíntotas: se estudian <b>por separado</b> en $+\infty$, $-\infty$ y en cada punto finito. Límite «$\text{base}^{\text{exp.}}$»: calcula base y exponente antes de gritar $e$.</li>
+<li>L'Hôpital solo en $\frac00$ y $\frac\infty\infty$; $\lim_{x\to a}\frac{f'}{g'}=L$ no da ni la pendiente de $f/g$ ni $\lim_{x\to a}\frac{f''}{g''}$.</li>
+<li>Extremo ⇒ $f'=0$ solo si derivable; mínimo ⇒ $f''\ge0$; inflexión ⇔ $f''$ cambia de signo.</li>
+<li>$g([a,b])\subset[a,b]$ ⇒ $\exists c:\ g(c)=c$ (Bolzano con $g(x)-x$).</li>
+<li>Taylor orden 2 en 2 variables: $f+f_xx+f_yy+\frac12(f_{xx}x^2+2f_{xy}xy+f_{yy}y^2)$.</li>
+<li>Límite en $\mathbb R^2$: mismo valor por <b>todos</b> los caminos; si no (rayos distintos, parábolas $y=kx^2$…) no existe. Parciales en el origen ≠ continuidad.</li>
+<li>Implícita: $F(a)=0$, $F\in C^1$, $F_y(a)\ne0$ ⇒ $y=h(x)$ cerca de $a$. Plano tangente: $z=f(a)+f_x(a)(x-a_1)+f_y(a)(y-a_2)$.</li></ul>
+
+<h2 id="fuentes"><span class="n">★</span>Fuentes de este tema</h2>
+<details class="fuentes-toggle">
+<summary>Mostrar lista de fuentes</summary>
+<div id="panel-fuentes"></div>
+</details>
+
+<footer>Resumen generado a partir de los libros indicados. Numeración de páginas: la impresa en cada libro.</footer>
+</main>
+</div>
+</body>
+</html>
